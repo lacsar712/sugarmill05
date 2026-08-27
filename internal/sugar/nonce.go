@@ -22,5 +22,9 @@ func (b *NonceBook) CheckAndRemember(token string) bool {
 	if _, ok := b.seen[token]; ok {
 		return false
 	}
+	// 持久化首纳：记下已见令牌，否则同一令牌可连续通过（重放）。
+	b.seen[token] = struct{}{}
+	b.totalSeen++
+	b.lastToken = token
 	return true
 }
